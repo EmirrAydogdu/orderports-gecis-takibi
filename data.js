@@ -127,12 +127,6 @@ window.orderPortsData = {
       "erpConnected": false
     },
     {
-      "name": "Kullanıcı Ekle",
-      "category": "admin",
-      "migrated": false,
-      "erpConnected": false
-    },
-    {
       "name": "Atama Yönetimi",
       "category": "admin",
       "migrated": false,
@@ -146,12 +140,6 @@ window.orderPortsData = {
     },
     {
       "name": "Kargo Tanım Sayfası",
-      "category": "admin",
-      "migrated": false,
-      "erpConnected": false
-    },
-    {
-      "name": "Gift Card Yönetimi",
       "category": "admin",
       "migrated": false,
       "erpConnected": false
