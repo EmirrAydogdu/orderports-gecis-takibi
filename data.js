@@ -129,11 +129,11 @@ window.orderPortsData = {
     {
       "name": "Atama Yönetimi",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
-      "name": "Kullanıcı Düzenle",
+      "name": "Depo Gruplama Sayfası",
       "category": "admin",
       "migrated": false,
       "erpConnected": false
