@@ -105,7 +105,7 @@ window.orderPortsData = {
     {
       "name": "Sipariş Yönetimi",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
