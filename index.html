@@ -1,13 +1,24 @@
 <!doctype html>
 <html lang="tr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1020"><title>OrderPorts · Geçiş Takibi</title><link rel="stylesheet" href="styles.css"><script src="data.js" defer></script><script src="app.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1020"><title>OrderPorts · Geçiş Takibi</title><link rel="stylesheet" href="styles.css"><script src="data.js" defer></script><script src="github.js" defer></script><script src="app.js" defer></script></head>
 <body>
 <main>
 <section class="hero" aria-labelledby="page-title"><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><img src="assets/orderports-mark-white.png" alt=""></div><div class="hero-content"><div class="eyebrow">ORDERPORTS <span>/</span> NEXT</div><h1 id="page-title">Sayfa geçişleri</h1><div class="hero-meta"></div></div><div class="hero-bottom"><div class="hero-progress"><div class="progress-caption"><span>GEÇİŞ İLERLEMESİ</span><strong id="progress-label"></strong></div><div class="progress-track"><div id="progress-fill"></div></div><p class="progress-note">Rapor sayfaları dahil değildir.</p></div><div class="hero-total"><strong id="percent">0<span>%</span></strong><span>tamamlandı</span></div></div></section>
 <section class="workspace" aria-label="Sayfa listesi"><div class="section-heading"><div class="section-title"><span class="section-mark" aria-hidden="true"></span><h2>Sayfalar</h2><span id="total-count" class="count"></span></div></div>
 <div id="category-tabs" class="category-tabs" role="group" aria-label="Sayfa kategorisi"><button type="button" data-category="store" aria-pressed="true">Mağaza Sayfaları <span id="store-count"></span></button><button type="button" data-category="admin" aria-pressed="false">Admin Sayfaları <span id="admin-count"></span></button><button type="button" data-category="report" aria-pressed="false">Rapor Sayfaları <span id="report-count"></span><em>Faz 2</em></button></div><div id="report-note" class="report-note" hidden><strong>Faz 2 <span>·</span> Metabase</strong><span>Rapor sayfalarının geçişi Metabase üzerinden yapılacak.</span></div><div class="toolbar"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Sayfa ara…" aria-label="Sayfa adı ara"><kbd>/</kbd></label><div class="filters"><label><span class="sr-only">Geçiş filtresi</span><select id="migration-filter"><option value="all">Tüm geçiş durumları</option><option value="yes">Geçiş yapıldı</option><option value="no">Geçiş yapılmadı</option></select></label><label><span class="sr-only">ERP filtresi</span><select id="erp-filter"><option value="all">Tüm ERP durumları</option><option value="yes">ERP bağlantısı var</option><option value="no">ERP bağlantısı yok</option></select></label></div></div>
 <div class="table-wrap"><table><thead><tr><th scope="col">Sayfa adı</th><th scope="col">Geçiş durumu</th><th scope="col">ERP bağlantısı</th></tr></thead><tbody id="page-rows"></tbody></table></div><div id="empty-state" hidden><strong>Sonuç bulunamadı</strong><p>Aramayı veya filtreleri değiştirin.</p><button id="reset-filters" type="button">Filtreleri temizle</button></div><div class="list-footer"><span id="result-count" role="status" aria-live="polite"></span><span>Durumları değiştirmek için üzerlerine tıklayın.</span></div></section>
-<footer class="footer"><span>Değişiklikler bu tarayıcıda saklanır.</span></footer>
+<footer class="footer"><span id="save-message">Veriler data.js dosyasından yüklendi. Düzenlemek için GitHub’ı bağlayın.</span><button id="github-settings" class="export-button" type="button">GitHub bağlantısı</button></footer>
+<dialog id="github-dialog" aria-labelledby="github-title"><form id="github-form">
+<h2 id="github-title">GitHub bağlantısı</h2>
+<p>Durum değişiklikleri deponuzdaki data.js dosyasına otomatik commit olarak kaydedilir.</p>
+<label>Depo (kullanıcı/depo)<input id="github-repository" required placeholder="kullanıcı/orderports-gecis-takibi" pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"></label>
+<label>Yayınlanan dal<input id="github-branch" required value="main"></label>
+<label>Veri dosyasının depodaki yolu<input id="github-path" required value="data.js"></label>
+<label>GitHub token<input id="github-token" required type="password" autocomplete="off" spellcheck="false"></label>
+<p>Yalnızca bu depoya erişen, Contents: Read and write yetkili fine-grained token kullanın. Token yalnızca sayfa açıkken bellekte tutulur. Sayfayı yenilediğinizde tekrar bağlanın.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da token oluştur</a>
+<p id="github-error" role="alert"></p><div class="dialog-actions"><button type="button" id="github-cancel">Kapat</button><button type="submit" id="github-connect">Bağlan ve verileri yükle</button></div>
+</form></dialog>
 </main><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body></html>
 
