@@ -39,7 +39,7 @@ window.orderPortsData = {
     {
       "name": "Mağaza Siparişleri",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
@@ -57,13 +57,13 @@ window.orderPortsData = {
     {
       "name": "Kargo Teslim",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
       "name": "Kargo Teslim Edilenler",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
@@ -93,19 +93,13 @@ window.orderPortsData = {
     {
       "name": "Sipariş Ekstresi",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
       "name": "Siparişleri Düzenle",
       "category": "admin",
-      "migrated": false,
-      "erpConnected": false
-    },
-    {
-      "name": "Pazaryeri Sipariş Durumu",
-      "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
@@ -117,13 +111,13 @@ window.orderPortsData = {
     {
       "name": "Mağaza Depo Yönetimi",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
       "name": "Parametre Modülü",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
