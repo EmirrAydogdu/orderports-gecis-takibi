@@ -1,7 +1,26 @@
 "use strict";
 const source = window.orderPortsData || {pages:[]};
+const storageKey = 'orderports-migration-v2';
+const fingerprint = JSON.stringify(source);
 let data = JSON.parse(JSON.stringify(source));
-let saving = false;
+let storageAvailable = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if (saved && Array.isArray(saved.data?.pages)) {
+    if (saved.fingerprint === fingerprint) data = saved.data;
+    else {
+      // Kategori eklenmeden önce tarayıcıda kaydedilen durumları koru.
+      const previous = JSON.parse(saved.fingerprint);
+      const comparable = value => JSON.stringify(value.pages.map(({name,migrated,erpConnected}) => ({name,migrated,erpConnected})));
+      if (comparable(previous) === comparable(source)) {
+        data.pages.forEach((page,index) => {
+          const stored = saved.data.pages[index];
+          if (stored?.name === page.name) { page.migrated = stored.migrated === true; page.erpConnected = stored.erpConnected === true; }
+        });
+      }
+    }
+  }
+} catch { storageAvailable = false; }
 const pages = Array.isArray(data.pages) ? data.pages : [];
 const $ = selector => document.querySelector(selector);
 const search = $('#search');
@@ -13,6 +32,11 @@ const categoryOf = page => categories.includes(page.category) ? page.category : 
 let toastTimer;
 function toast(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').hidden = true; }, 3200); }
 function today() { return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Istanbul'}).format(new Date()); }
+function persist() {
+  data.updatedAt = today();
+  try { localStorage.setItem(storageKey, JSON.stringify({fingerprint, data})); storageAvailable = true;  }
+  catch { storageAvailable = false;  }
+}
 function updateSummary() {
   const migrationPages = pages.filter(page => categoryOf(page) !== 'report');
   const completed = migrationPages.filter(page => page.migrated === true).length;
@@ -27,32 +51,20 @@ function statusButton(page, field) {
   const enabled = page[field] === true;
   const button = document.createElement('button');
   button.type = 'button';
-  button.disabled = saving;
   button.className = `status-button ${migrated ? (enabled ? 'completed' : 'pending') : (enabled ? 'connected' : 'disconnected')}`;
   button.setAttribute('aria-pressed', String(enabled));
   const text = migrated ? (enabled ? 'Geçiş yapıldı' : 'Geçiş yapılmadı') : (page[field] == null ? 'Belirtilmedi' : enabled ? 'Bağlantı var' : 'Bağlantı yok');
   button.setAttribute('aria-label', `${page.name}: ${text}. Değiştirmek için tıklayın.`);
   const symbol = document.createElement('span'); symbol.className = 'status-symbol'; symbol.setAttribute('aria-hidden','true'); symbol.textContent = enabled ? '✓' : '−';
   button.append(symbol, document.createTextNode(text));
-  button.addEventListener('click', async () => {
-    if (!window.githubStore.connected()) { $('#github-dialog').showModal(); return; }
+  button.addEventListener('click', () => {
     const index = pages.indexOf(page);
-    saving = true; render();
-    $('#save-message').textContent = 'GitHub’a kaydediliyor…';
-    try {
-      const latest = await window.githubStore.update(page, field, !enabled, today());
-      data.updatedAt = latest.updatedAt;
-      pages.splice(0, pages.length, ...latest.pages);
-      $('#save-message').textContent = 'Değişiklik GitHub’a kaydedildi.';
-      toast(`${page.name} GitHub’a kaydedildi.`);
-    } catch (error) {
-      $('#save-message').textContent = 'Kaydedilemedi. Lütfen tekrar deneyin.';
-      toast(error.message);
-    } finally {
-      saving = false; render();
-      const next = document.querySelector(`[data-page="${index}"] [data-field="${field}"]`);
-      (next || $('#result-count')).focus();
-    }
+    page[field] = !enabled;
+    persist(); render();
+    const next = document.querySelector(`[data-page="${index}"] [data-field="${field}"]`);
+    if (next) next.focus();
+    else $('#result-count').focus();
+    toast(storageAvailable ? `${page.name} güncellendi.` : 'Değişiklik yapıldı ancak tarayıcıya kaydedilemedi.');
   });
   button.dataset.field = field;
   return button;
@@ -99,26 +111,4 @@ $('#result-count').setAttribute('tabindex','-1');
 $('#reset-filters').addEventListener('click',() => {search.value='';migrationFilter.value='all';erpFilter.value='all';render();search.focus();});
 document.addEventListener('keydown',event => {if(event.key==='/' && !event.ctrlKey && !event.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){event.preventDefault();search.focus();}});
 render();
-
-$('#github-settings').addEventListener('click', () => $('#github-dialog').showModal());
-$('#github-cancel').addEventListener('click', () => $('#github-dialog').close());
-$('#github-dialog').addEventListener('close', () => { $('#github-token').value = ''; });
-$('#github-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = $('#github-connect'); button.disabled = true;
-  $('#github-error').textContent = '';
-  try {
-    const latest = await window.githubStore.connect({
-      repository: $('#github-repository').value.trim(),
-      branch: $('#github-branch').value.trim(),
-      path: $('#github-path').value.trim(),
-      token: $('#github-token').value.trim()
-    });
-    data.updatedAt = latest.updatedAt;
-    pages.splice(0, pages.length, ...latest.pages);
-    $('#save-message').textContent = 'GitHub bağlı. Değişiklikler otomatik kaydedilir.';
-    $('#github-dialog').close(); render();
-  } catch (error) { $('#github-error').textContent = error.message; }
-  finally { button.disabled = false; }
-});
 
