@@ -88,7 +88,7 @@ window.orderPortsData = {
       "name": "İade Onaylama",
       "category": "admin",
       "migrated": false,
-      "erpConnected": false
+      "erpConnected": true
     },
     {
       "name": "Ürün Açma",
