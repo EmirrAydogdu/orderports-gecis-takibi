@@ -99,7 +99,7 @@ window.orderPortsData = {
     {
       "name": "Bonusu Yakala",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
