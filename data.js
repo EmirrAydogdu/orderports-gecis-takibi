@@ -129,7 +129,7 @@ window.orderPortsData = {
     {
       "name": "Depo Gruplama Sayfası",
       "category": "admin",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": false
     },
     {
