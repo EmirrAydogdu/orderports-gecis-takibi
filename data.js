@@ -81,7 +81,7 @@ window.orderPortsData = {
     {
       "name": "İade Faturası Yazdır",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": true
     },
     {
