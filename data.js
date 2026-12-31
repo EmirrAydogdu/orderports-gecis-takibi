@@ -45,13 +45,13 @@ window.orderPortsData = {
     {
       "name": "Stok Sorgula",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": true
     },
     {
       "name": "Ödeme Bekleyenler",
       "category": "store",
-      "migrated": false,
+      "migrated": true,
       "erpConnected": true
     },
     {
